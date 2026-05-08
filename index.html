@@ -1,0 +1,1217 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Global Adventures — Tourist Agency</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,500;0,700;0,800;1,400;1,700&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            navy:  { DEFAULT:'#1B3461', dark:'#0D1E3A', deep:'#07101E', light:'#2A4A80' },
+            teal:  { DEFAULT:'#0E9BB5', dark:'#0A7A8F', light:'#3DBDD4' },
+            gold:  { DEFAULT:'#F5A623', dark:'#D48A0D', light:'#FAC55A' },
+          },
+          fontFamily: {
+            display: ['"Playfair Display"', 'Georgia', 'serif'],
+            body:    ['Inter', 'system-ui', 'sans-serif'],
+          }
+        }
+      }
+    }
+  </script>
+
+  <style>
+    body { font-family: 'Inter', system-ui, sans-serif; }
+
+    /* ---- Scrollbar ---- */
+    ::-webkit-scrollbar { width: 5px; }
+    ::-webkit-scrollbar-track { background: #EEF2F8; }
+    ::-webkit-scrollbar-thumb { background: #0E9BB5; border-radius: 3px; }
+
+    /* ---- Nav ---- */
+    #main-nav { transition: background-color .35s ease, box-shadow .35s ease; }
+    #main-nav.scrolled {
+      background-color: rgba(13,30,58,0.96);
+      backdrop-filter: blur(14px);
+      box-shadow: 0 4px 28px rgba(14,155,181,0.14);
+    }
+
+    /* ---- Nav links ---- */
+    .nav-link { position: relative; transition: color .2s ease; }
+    .nav-link::after {
+      content: ''; position: absolute; bottom: -3px; left: 0;
+      width: 0; height: 2px; background: #F5A623;
+      transition: width .3s cubic-bezier(.34,1.56,.64,1);
+    }
+    .nav-link:hover { color: #F5A623; }
+    .nav-link:hover::after { width: 100%; }
+    .nav-link:focus-visible { outline: 2px solid #F5A623; outline-offset: 4px; border-radius: 2px; }
+
+    /* ---- Buttons ---- */
+    .btn-gold {
+      background: linear-gradient(135deg, #F5A623 0%, #D48A0D 100%);
+      box-shadow: 0 4px 18px rgba(245,166,35,.42), 0 2px 6px rgba(245,166,35,.18);
+      transition: transform .2s ease, box-shadow .2s ease;
+    }
+    .btn-gold:hover  { transform: translateY(-2px); box-shadow: 0 8px 28px rgba(245,166,35,.55), 0 4px 10px rgba(245,166,35,.25); }
+    .btn-gold:active { transform: translateY(0);    box-shadow: 0 3px 10px rgba(245,166,35,.3); }
+    .btn-gold:focus-visible { outline: 3px solid rgba(245,166,35,.65); outline-offset: 3px; }
+
+    .btn-outline-white {
+      border: 2px solid rgba(255,255,255,.55);
+      transition: background-color .2s ease, border-color .2s ease, transform .2s ease;
+    }
+    .btn-outline-white:hover  { background-color: rgba(255,255,255,.1); border-color: #fff; transform: translateY(-2px); }
+    .btn-outline-white:active { transform: translateY(0); }
+    .btn-outline-white:focus-visible { outline: 3px solid rgba(255,255,255,.5); outline-offset: 3px; }
+
+    .btn-outline-navy {
+      border: 2px solid #1B3461; color: #1B3461;
+      transition: background-color .2s ease, color .2s ease, transform .2s ease;
+    }
+    .btn-outline-navy:hover  { background-color: #1B3461; color: #fff; transform: translateY(-2px); }
+    .btn-outline-navy:active { transform: translateY(0); }
+    .btn-outline-navy:focus-visible { outline: 2px solid #1B3461; outline-offset: 3px; }
+
+    /* ---- Input ---- */
+    .field {
+      transition: border-color .2s ease, box-shadow .2s ease;
+    }
+    .field:focus {
+      outline: none; border-color: #0E9BB5;
+      box-shadow: 0 0 0 3px rgba(14,155,181,.15);
+    }
+
+    /* ---- Cards ---- */
+    .dest-card { transition: transform .4s cubic-bezier(.34,1.56,.64,1), box-shadow .4s ease; }
+    .dest-card:hover {
+      transform: translateY(-8px);
+      box-shadow: 0 22px 50px rgba(14,155,181,.26), 0 8px 18px rgba(14,155,181,.1);
+    }
+    .dest-card:hover .dest-img { transform: scale(1.07); }
+    .dest-img { transition: transform .65s cubic-bezier(.25,.46,.45,.94); }
+
+    .tour-card { transition: transform .35s cubic-bezier(.34,1.56,.64,1), box-shadow .35s ease; }
+    .tour-card:hover  { transform: translateY(-6px); box-shadow: 0 24px 52px rgba(27,52,97,.22), 0 8px 18px rgba(27,52,97,.1); }
+
+    .feat-card { transition: transform .35s cubic-bezier(.34,1.56,.64,1), box-shadow .35s ease; }
+    .feat-card:hover { transform: translateY(-5px); box-shadow: 0 18px 42px rgba(14,155,181,.17); }
+
+    .testi-card { transition: transform .3s ease, box-shadow .3s ease; }
+    .testi-card:hover { transform: translateY(-4px); box-shadow: 0 18px 42px rgba(27,52,97,.13); }
+
+    /* ---- Hero ---- */
+    .hero-section {
+      background:
+        radial-gradient(ellipse 75% 65% at 75% 25%, rgba(14,155,181,.28) 0%, transparent 65%),
+        radial-gradient(ellipse 55% 70% at 15% 75%, rgba(27,52,97,.75) 0%, transparent 60%),
+        radial-gradient(ellipse 90% 90% at 50% 50%, rgba(245,166,35,.06) 0%, transparent 70%),
+        linear-gradient(145deg, #07101E 0%, #0D2040 45%, #0A2D55 72%, #071525 100%);
+    }
+
+    /* ---- Noise texture ---- */
+    .noise::before {
+      content: '';
+      position: absolute; inset: 0; pointer-events: none; z-index: 1; opacity: .025;
+      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='300' height='300'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.75' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+      background-size: 200px 200px;
+    }
+
+    /* ---- Scroll indicator ---- */
+    @keyframes bounce-down {
+      0%,100% { transform: translateY(0); opacity: .6; }
+      50%      { transform: translateY(7px); opacity: 1; }
+    }
+    .scroll-bounce { animation: bounce-down 1.9s ease-in-out infinite; }
+
+    /* ---- Badge ---- */
+    .badge-gold {
+      background: linear-gradient(135deg, #F5A623, #D48A0D);
+      box-shadow: 0 2px 10px rgba(245,166,35,.4);
+    }
+    .badge-teal { background: rgba(14,155,181,.88); }
+
+    /* ---- Scroll progress bar ---- */
+    #scroll-progress {
+      position: fixed; top: 0; left: 0; z-index: 100;
+      height: 3px; width: 0%;
+      background: linear-gradient(90deg, #1B3461 0%, #0E9BB5 55%, #F5A623 100%);
+      transition: width .08s linear;
+      pointer-events: none;
+    }
+
+    /* ---- Back-to-top button ---- */
+    #back-to-top {
+      position: fixed; bottom: 2rem; right: 2rem; z-index: 49;
+      width: 46px; height: 46px; border-radius: 50%;
+      display: flex; align-items: center; justify-content: center;
+      opacity: 0; pointer-events: none;
+      transition: opacity .35s ease, transform .35s ease;
+      transform: translateY(14px);
+    }
+    #back-to-top.visible { opacity: 1; pointer-events: auto; transform: translateY(0); }
+
+    /* ---- Hero word rotation ---- */
+    #hero-word {
+      display: inline-block;
+      transition: opacity .32s ease, transform .32s ease;
+    }
+    #hero-word.swap { opacity: 0; transform: translateY(-10px); }
+
+    /* ---- Logo glow ---- */
+    .logo-glow {
+      transition: filter .5s ease, transform .3s ease;
+      filter: brightness(0) invert(1) drop-shadow(0 0 6px rgba(14,155,181,.22)) drop-shadow(0 0 14px rgba(245,166,35,.08));
+    }
+    .logo-glow:hover {
+      transform: scale(1.03);
+      filter: brightness(0) invert(1) drop-shadow(0 0 14px rgba(14,155,181,.72)) drop-shadow(0 0 28px rgba(245,166,35,.38)) drop-shadow(0 0 48px rgba(14,155,181,.2));
+    }
+
+    /* ---- Colorful Button (animated gradient glow) ---- */
+    .btn-colorful {
+      position: relative;
+      overflow: hidden;
+      background: #0D1E3A;
+      isolation: isolate;
+      transition: transform .2s ease, box-shadow .2s ease;
+    }
+    .btn-colorful::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      z-index: -1;
+      background: linear-gradient(135deg, #1B3461 0%, #0E9BB5 52%, #F5A623 100%);
+      opacity: 0.45;
+      filter: blur(10px);
+      transition: opacity .5s ease;
+    }
+    .btn-colorful:hover { transform: translateY(-2px); box-shadow: 0 8px 28px rgba(14,155,181,.45), 0 4px 12px rgba(245,166,35,.22); }
+    .btn-colorful:hover::before { opacity: 0.88; }
+    .btn-colorful:active { transform: translateY(0); box-shadow: 0 3px 10px rgba(14,155,181,.3); }
+    .btn-colorful:focus-visible { outline: 3px solid rgba(14,155,181,.65); outline-offset: 3px; }
+
+    /* ---- Stars ---- */
+    .stars { color: #F5A623; letter-spacing: .05em; }
+
+    /* ---- Section BG ---- */
+    .bg-light-gradient { background: linear-gradient(135deg, #EEF2F8 0%, #E8F7FA 50%, #EFF3F9 100%); }
+    .bg-dark-section    { background: linear-gradient(140deg, #0D1E3A 0%, #1B3461 55%, #0A2D55 100%); }
+  </style>
+</head>
+
+<body class="bg-white text-gray-800 antialiased">
+
+<div id="scroll-progress"></div>
+
+<!-- ================================================
+     NAVIGATION
+================================================ -->
+<nav id="main-nav" class="fixed inset-x-0 top-0 z-50 px-6 py-4">
+  <div class="max-w-7xl mx-auto flex items-center justify-between">
+
+    <!-- Logo -->
+    <a href="#home" class="flex-shrink-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-gold-DEFAULT rounded-lg">
+      <img src="GlobalAdventuresLogo.png" alt="Global Adventures Tourist Agency" class="logo-glow h-16 w-auto">
+    </a>
+
+    <!-- Desktop links -->
+    <div class="hidden md:flex items-center gap-7">
+      <a href="#destinations" class="nav-link text-white/85 text-sm font-medium tracking-wide">Destinations</a>
+      <a href="#tours"        class="nav-link text-white/85 text-sm font-medium tracking-wide">Tours</a>
+      <a href="#why-us"       class="nav-link text-white/85 text-sm font-medium tracking-wide">Why Us</a>
+      <a href="#testimonials" class="nav-link text-white/85 text-sm font-medium tracking-wide">Reviews</a>
+      <a href="#contact"      class="nav-link text-white/85 text-sm font-medium tracking-wide">Contact</a>
+    </div>
+
+    <!-- Right side -->
+    <div class="flex items-center gap-4">
+      <a href="tel:+12345678900" class="hidden lg:flex items-center gap-1.5 text-white/65 text-sm hover:text-gold-DEFAULT transition-colors duration-200">
+        <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 5a2 2 0 012-2h3.28a1 1 0 01.948.684l1.498 4.493a1 1 0 01-.502 1.21l-2.257 1.13a11.042 11.042 0 005.516 5.516l1.13-2.257a1 1 0 011.21-.502l4.493 1.498a1 1 0 01.684.949V19a2 2 0 01-2 2h-1C9.716 21 3 14.284 3 6V5z"/></svg>
+        +1 234 567 8900
+      </a>
+      <a href="#tours" class="btn-colorful px-5 py-2.5 rounded-full text-white text-sm font-semibold tracking-wide">Book Now</a>
+      <button id="menu-toggle" class="md:hidden text-white p-1 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-gold-DEFAULT rounded" aria-label="Toggle menu">
+        <svg id="menu-icon-open" class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"/></svg>
+        <svg id="menu-icon-close" class="w-6 h-6 hidden" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"/></svg>
+      </button>
+    </div>
+  </div>
+
+  <!-- Mobile menu -->
+  <div id="mobile-menu" class="hidden md:hidden border-t border-white/15 mt-3 pt-4 pb-2 px-2 space-y-1">
+    <a href="#destinations" class="block text-white/80 text-sm font-medium px-3 py-2 rounded-lg hover:bg-white/10 transition-colors duration-200">Destinations</a>
+    <a href="#tours"        class="block text-white/80 text-sm font-medium px-3 py-2 rounded-lg hover:bg-white/10 transition-colors duration-200">Tours</a>
+    <a href="#why-us"       class="block text-white/80 text-sm font-medium px-3 py-2 rounded-lg hover:bg-white/10 transition-colors duration-200">Why Us</a>
+    <a href="#testimonials" class="block text-white/80 text-sm font-medium px-3 py-2 rounded-lg hover:bg-white/10 transition-colors duration-200">Reviews</a>
+    <a href="#contact"      class="block text-white/80 text-sm font-medium px-3 py-2 rounded-lg hover:bg-white/10 transition-colors duration-200">Contact</a>
+  </div>
+</nav>
+
+
+<!-- ================================================
+     HERO
+================================================ -->
+<section id="home" class="hero-section noise relative min-h-screen flex flex-col justify-center overflow-hidden">
+
+  <!-- Decorative orbs -->
+  <div class="absolute inset-0 pointer-events-none overflow-hidden">
+    <div class="absolute top-20 right-10 w-72 h-72 rounded-full opacity-20" style="background: radial-gradient(circle, rgba(14,155,181,0.6), transparent 70%);"></div>
+    <div class="absolute bottom-20 left-0 w-96 h-96 rounded-full opacity-15" style="background: radial-gradient(circle, rgba(27,52,97,0.8), transparent 70%);"></div>
+    <div class="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[700px] h-[700px] rounded-full opacity-5" style="background: radial-gradient(circle, rgba(245,166,35,1), transparent 70%);"></div>
+  </div>
+
+  <!-- World map + animated routes -->
+  <div class="absolute inset-0 pointer-events-none overflow-hidden" style="z-index:3;">
+    <svg id="world-map-svg" viewBox="0 0 1000 500" preserveAspectRatio="xMidYMid slice" style="width:100%;height:100%;">
+      <defs>
+        <filter id="dot-glow" x="-120%" y="-120%" width="340%" height="340%">
+          <feGaussianBlur in="SourceGraphic" stdDeviation="2.8" result="blur"/>
+          <feMerge><feMergeNode in="blur"/><feMergeNode in="SourceGraphic"/></feMerge>
+        </filter>
+      </defs>
+
+      <!-- Graticule grid -->
+      <g stroke="rgba(255,255,255,0.04)" stroke-width="0.5" fill="none">
+        <line x1="0" y1="83"  x2="1000" y2="83"/>
+        <line x1="0" y1="167" x2="1000" y2="167"/>
+        <line x1="0" y1="250" x2="1000" y2="250"/>
+        <line x1="0" y1="333" x2="1000" y2="333"/>
+        <line x1="0" y1="417" x2="1000" y2="417"/>
+        <line x1="167" y1="0" x2="167" y2="500"/>
+        <line x1="333" y1="0" x2="333" y2="500"/>
+        <line x1="500" y1="0" x2="500" y2="500"/>
+        <line x1="667" y1="0" x2="667" y2="500"/>
+        <line x1="833" y1="0" x2="833" y2="500"/>
+      </g>
+
+      <!-- Continent outlines (equirectangular, simplified) -->
+      <g fill="rgba(255,255,255,0.045)" stroke="rgba(255,255,255,0.1)" stroke-width="0.75" stroke-linejoin="round">
+        <!-- Greenland -->
+        <path d="M 285,30 L 338,20 L 355,45 L 330,62 L 285,58 Z"/>
+        <!-- North America -->
+        <path d="M 28,82 L 110,58 L 280,50 L 350,95 L 315,140 L 275,182 L 248,195 L 193,188 L 162,152 L 150,105 Z"/>
+        <!-- South America -->
+        <path d="M 235,195 L 310,190 L 360,220 L 360,290 L 330,368 L 290,430 L 258,445 L 228,420 L 210,372 L 202,310 L 210,245 Z"/>
+        <!-- Europe -->
+        <path d="M 470,80 L 520,72 L 580,82 L 610,110 L 590,138 L 550,148 L 505,148 L 468,128 L 462,100 Z"/>
+        <!-- Africa -->
+        <path d="M 458,148 L 542,148 L 598,175 L 615,225 L 605,300 L 575,365 L 540,398 L 510,408 L 478,388 L 450,348 L 430,288 L 420,222 L 432,175 Z"/>
+        <!-- Asia mainland -->
+        <path d="M 600,58 L 750,45 L 890,68 L 930,105 L 918,158 L 875,185 L 812,205 L 730,215 L 660,208 L 610,188 L 580,160 L 565,120 L 578,82 Z"/>
+        <!-- Indochina peninsula -->
+        <path d="M 765,205 L 810,218 L 815,268 L 790,290 L 762,275 L 752,240 Z"/>
+        <!-- Australia -->
+        <path d="M 812,278 L 890,268 L 940,295 L 945,350 L 918,398 L 865,420 L 808,418 L 768,398 L 748,360 L 755,312 Z"/>
+        <!-- Japan -->
+        <path d="M 900,128 L 920,122 L 924,144 L 910,152 L 896,146 Z"/>
+      </g>
+
+      <!-- City rings (permanent, subtle) -->
+      <g fill="none" stroke="rgba(245,166,35,0.28)" stroke-width="1">
+        <circle cx="294" cy="137" r="5.5"/>
+        <circle cx="506" cy="114" r="5.5"/>
+        <circle cx="888" cy="151" r="5.5"/>
+        <circle cx="819" cy="273" r="5.5"/>
+      </g>
+      <!-- City center dots -->
+      <g fill="rgba(245,166,35,0.55)">
+        <circle cx="294" cy="137" r="2.2"/>
+        <circle cx="506" cy="114" r="2.2"/>
+        <circle cx="888" cy="151" r="2.2"/>
+        <circle cx="819" cy="273" r="2.2"/>
+      </g>
+
+      <!-- Route paths (JS-driven) -->
+      <path id="map-route-0" d="M 294,137 Q 400,55  506,114" fill="none" stroke="rgba(14,155,181,0.82)" stroke-width="1.5" stroke-linecap="round"/>
+      <path id="map-route-1" d="M 506,114 Q 696,36  888,151" fill="none" stroke="rgba(14,155,181,0.82)" stroke-width="1.5" stroke-linecap="round"/>
+      <path id="map-route-2" d="M 888,151 Q 858,215 819,273" fill="none" stroke="rgba(14,155,181,0.82)" stroke-width="1.5" stroke-linecap="round"/>
+      <path id="map-route-3" d="M 819,273 Q 552,365 294,137" fill="none" stroke="rgba(14,155,181,0.82)" stroke-width="1.5" stroke-linecap="round"/>
+
+      <!-- Traveling dots (JS-driven) -->
+      <circle id="map-dot-0" cx="0" cy="0" r="4.5" fill="rgba(245,166,35,0.95)" filter="url(#dot-glow)" opacity="0"/>
+      <circle id="map-dot-1" cx="0" cy="0" r="4.5" fill="rgba(245,166,35,0.95)" filter="url(#dot-glow)" opacity="0"/>
+      <circle id="map-dot-2" cx="0" cy="0" r="4.5" fill="rgba(245,166,35,0.95)" filter="url(#dot-glow)" opacity="0"/>
+      <circle id="map-dot-3" cx="0" cy="0" r="4.5" fill="rgba(245,166,35,0.95)" filter="url(#dot-glow)" opacity="0"/>
+    </svg>
+  </div>
+
+  <div class="relative z-10 max-w-7xl mx-auto px-6 pt-28 pb-20 flex flex-col items-center text-center">
+
+    <!-- Pill badge -->
+    <div class="inline-flex items-center gap-2 bg-white/10 backdrop-blur-sm border border-white/20 rounded-full px-4 py-1.5 mb-7">
+      <span class="w-2 h-2 rounded-full bg-gold-DEFAULT animate-pulse" style="background:#F5A623;"></span>
+      <span class="text-white/85 text-xs font-semibold tracking-[.12em] uppercase">Crafting Unforgettable Journeys</span>
+    </div>
+
+    <!-- Headline -->
+    <h1 class="font-display text-5xl md:text-7xl lg:text-[5.5rem] font-bold text-white leading-[1.0] mb-6" style="letter-spacing:-0.03em; text-shadow:0 4px 28px rgba(0,0,0,0.35);">
+      Your Next<br>
+      <span id="hero-word" style="color:#F5A623;">Adventure</span><br>
+      Awaits You
+    </h1>
+
+    <p class="text-white/65 text-lg md:text-xl max-w-2xl mb-10 font-light" style="line-height:1.75;">
+      From sun-drenched beaches to ancient mountain trails — Global Adventures crafts bespoke journeys tailored to every dream.
+    </p>
+
+    <!-- CTA buttons -->
+    <div class="flex flex-col sm:flex-row gap-4 mb-16">
+      <a href="#tours" class="btn-colorful px-9 py-4 rounded-full text-white font-bold text-base tracking-wide">
+        Explore Tours
+      </a>
+      <a href="#destinations" class="btn-outline-white px-9 py-4 rounded-full text-white font-bold text-base tracking-wide flex items-center justify-center gap-2">
+        <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z"/><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 11a3 3 0 11-6 0 3 3 0 016 0z"/></svg>
+        View Destinations
+      </a>
+    </div>
+
+    <!-- Search card -->
+    <div class="w-full max-w-4xl bg-white rounded-2xl p-5 md:p-6" style="box-shadow:0 10px 50px rgba(7,16,30,.5), 0 2px 10px rgba(7,16,30,.25);">
+      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3">
+
+        <div>
+          <label class="block text-xs font-semibold mb-1.5 px-1" style="color:#1B3461;">Destination</label>
+          <div class="relative">
+            <svg class="absolute left-3 top-1/2 -translate-y-1/2 w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24" style="color:#0E9BB5;"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z"/><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 11a3 3 0 11-6 0 3 3 0 016 0z"/></svg>
+            <input type="text" placeholder="Where to?" class="field w-full pl-9 pr-3 py-2.5 bg-gray-50 border border-gray-200 rounded-xl text-sm text-gray-700 placeholder-gray-400">
+          </div>
+        </div>
+
+        <div>
+          <label class="block text-xs font-semibold mb-1.5 px-1" style="color:#1B3461;">Departure Date</label>
+          <div class="relative">
+            <svg class="absolute left-3 top-1/2 -translate-y-1/2 w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24" style="color:#0E9BB5;"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z"/></svg>
+            <input type="date" class="field w-full pl-9 pr-3 py-2.5 bg-gray-50 border border-gray-200 rounded-xl text-sm text-gray-600">
+          </div>
+        </div>
+
+        <div>
+          <label class="block text-xs font-semibold mb-1.5 px-1" style="color:#1B3461;">Travelers</label>
+          <div class="relative">
+            <svg class="absolute left-3 top-1/2 -translate-y-1/2 w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24" style="color:#0E9BB5;"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 20h5v-2a3 3 0 00-5.356-1.857M17 20H7m10 0v-2c0-.656-.126-1.283-.356-1.857M7 20H2v-2a3 3 0 015.356-1.857M7 20v-2c0-.656.126-1.283.356-1.857m0 0a5.002 5.002 0 019.288 0M15 7a3 3 0 11-6 0 3 3 0 016 0z"/></svg>
+            <select class="field w-full pl-9 pr-3 py-2.5 bg-gray-50 border border-gray-200 rounded-xl text-sm text-gray-700 appearance-none cursor-pointer">
+              <option>1 Traveler</option>
+              <option>2 Travelers</option>
+              <option>3 Travelers</option>
+              <option>4+ Travelers</option>
+            </select>
+          </div>
+        </div>
+
+        <button class="btn-colorful rounded-xl py-2.5 px-5 text-white font-bold text-sm tracking-wide flex items-center justify-center gap-2 mt-auto">
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"/></svg>
+          Search Tours
+        </button>
+
+      </div>
+    </div>
+  </div>
+
+  <!-- Scroll indicator -->
+  <div class="absolute bottom-8 left-1/2 -translate-x-1/2 z-10 flex flex-col items-center gap-1.5">
+    <span class="text-white/40 text-[10px] tracking-[.2em] uppercase font-medium">Scroll</span>
+    <div class="scroll-bounce">
+      <svg class="w-5 h-5 text-white/40" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"/></svg>
+    </div>
+  </div>
+</section>
+
+
+<!-- ================================================
+     STATS BAR
+================================================ -->
+<div id="stats-bar" style="background:#1B3461;">
+  <div class="max-w-7xl mx-auto px-6 py-9">
+    <div class="grid grid-cols-2 md:grid-cols-4 gap-6 md:gap-0 md:divide-x md:divide-white/10">
+      <div class="flex flex-col items-center text-center md:px-8">
+        <span class="font-display text-4xl font-bold" style="color:#F5A623;" data-count="120" data-suffix="+">120+</span>
+        <span class="text-white/55 text-sm mt-1 tracking-wide">Destinations</span>
+      </div>
+      <div class="flex flex-col items-center text-center md:px-8">
+        <span class="font-display text-4xl font-bold" style="color:#F5A623;" data-count="15" data-suffix="K+">15K+</span>
+        <span class="text-white/55 text-sm mt-1 tracking-wide">Happy Travelers</span>
+      </div>
+      <div class="flex flex-col items-center text-center md:px-8">
+        <span class="font-display text-4xl font-bold" style="color:#F5A623;" data-count="200" data-suffix="+">200+</span>
+        <span class="text-white/55 text-sm mt-1 tracking-wide">Tour Packages</span>
+      </div>
+      <div class="flex flex-col items-center text-center md:px-8">
+        <span class="font-display text-4xl font-bold" style="color:#F5A623;" data-count="12" data-suffix="">12</span>
+        <span class="text-white/55 text-sm mt-1 tracking-wide">Years Experience</span>
+      </div>
+    </div>
+  </div>
+</div>
+
+
+<!-- ================================================
+     DESTINATIONS
+================================================ -->
+<section id="destinations" class="py-24 bg-light-gradient">
+  <div class="max-w-7xl mx-auto px-6">
+
+    <div class="flex flex-col md:flex-row md:items-end md:justify-between mb-14 gap-6">
+      <div>
+        <span class="text-sm font-semibold tracking-[.12em] uppercase mb-2 block" style="color:#0E9BB5;">Explore the World</span>
+        <h2 class="font-display text-4xl md:text-5xl font-bold leading-tight" style="letter-spacing:-0.03em; color:#1B3461;">
+          Popular<br><em>Destinations</em>
+        </h2>
+      </div>
+      <p class="text-gray-500 max-w-xs leading-relaxed text-sm">
+        Hand-picked destinations offering unique adventures, rich culture, and memories that last a lifetime.
+      </p>
+    </div>
+
+    <!-- Grid: 2 + 1 layout -->
+    <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
+
+      <!-- Paris -->
+      <a href="#contact" class="dest-card rounded-2xl overflow-hidden relative cursor-pointer block" style="box-shadow:0 4px 24px rgba(14,155,181,.1), 0 1px 5px rgba(0,0,0,.06);">
+        <div class="relative h-64 overflow-hidden">
+          <img src="https://images.unsplash.com/photo-1502602898657-3e91760cbb34?auto=format&fit=crop&w=800&q=80" alt="Paris" class="dest-img w-full h-full object-cover">
+          <div class="absolute inset-0" style="background:linear-gradient(to top, rgba(7,16,30,.95) 0%, rgba(7,16,30,.72) 38%, rgba(7,16,30,.25) 65%, transparent 100%);"></div>
+        </div>
+        <div class="absolute top-4 right-4">
+          <span class="badge-gold text-white text-xs font-bold px-3 py-1 rounded-full">Popular</span>
+        </div>
+        <div class="absolute bottom-0 inset-x-0 p-5 flex items-end justify-between">
+          <div>
+            <p class="text-white/90 text-xs font-semibold tracking-[.1em] uppercase mb-0.5">France</p>
+            <h3 class="font-display text-2xl font-bold text-white" style="text-shadow:0 2px 8px rgba(0,0,0,.9), 0 0 24px rgba(0,0,0,.6);">Paris</h3>
+          </div>
+          <div class="bg-white rounded-xl px-3 py-2 text-right" style="box-shadow:0 2px 8px rgba(0,0,0,.25);">
+            <p class="text-gray-400 text-[10px] font-medium">from</p>
+            <p class="font-bold text-sm" style="color:#1B3461;">$1,299</p>
+          </div>
+        </div>
+      </a>
+
+      <!-- Bali (spans 2 cols on sm) -->
+      <a href="#contact" class="dest-card rounded-2xl overflow-hidden relative cursor-pointer block sm:col-span-2 lg:col-span-1" style="box-shadow:0 4px 24px rgba(14,155,181,.1), 0 1px 5px rgba(0,0,0,.06);">
+        <div class="relative h-64 overflow-hidden">
+          <img src="https://images.unsplash.com/photo-1537996194471-e657df975ab4?auto=format&fit=crop&w=800&q=80" alt="Bali" class="dest-img w-full h-full object-cover">
+          <div class="absolute inset-0" style="background:linear-gradient(to top, rgba(7,16,30,.95) 0%, rgba(7,16,30,.72) 38%, rgba(7,16,30,.25) 65%, transparent 100%);"></div>
+        </div>
+        <div class="absolute bottom-0 inset-x-0 p-5 flex items-end justify-between">
+          <div>
+            <p class="text-white/90 text-xs font-semibold tracking-[.1em] uppercase mb-0.5">Indonesia</p>
+            <h3 class="font-display text-2xl font-bold text-white" style="text-shadow:0 2px 8px rgba(0,0,0,.9), 0 0 24px rgba(0,0,0,.6);">Bali</h3>
+          </div>
+          <div class="bg-white rounded-xl px-3 py-2 text-right" style="box-shadow:0 2px 8px rgba(0,0,0,.25);">
+            <p class="text-gray-400 text-[10px] font-medium">from</p>
+            <p class="font-bold text-sm" style="color:#1B3461;">$899</p>
+          </div>
+        </div>
+      </a>
+
+      <!-- Tokyo -->
+      <a href="#contact" class="dest-card rounded-2xl overflow-hidden relative cursor-pointer block" style="box-shadow:0 4px 24px rgba(14,155,181,.1), 0 1px 5px rgba(0,0,0,.06);">
+        <div class="relative h-64 overflow-hidden">
+          <img src="https://images.unsplash.com/photo-1540959733332-eab4deabeeaf?auto=format&fit=crop&w=800&q=80" alt="Tokyo" class="dest-img w-full h-full object-cover">
+          <div class="absolute inset-0" style="background:linear-gradient(to top, rgba(7,16,30,.95) 0%, rgba(7,16,30,.72) 38%, rgba(7,16,30,.25) 65%, transparent 100%);"></div>
+        </div>
+        <div class="absolute top-4 right-4">
+          <span class="badge-teal text-white text-xs font-bold px-3 py-1 rounded-full">New</span>
+        </div>
+        <div class="absolute bottom-0 inset-x-0 p-5 flex items-end justify-between">
+          <div>
+            <p class="text-white/90 text-xs font-semibold tracking-[.1em] uppercase mb-0.5">Japan</p>
+            <h3 class="font-display text-2xl font-bold text-white" style="text-shadow:0 2px 8px rgba(0,0,0,.9), 0 0 24px rgba(0,0,0,.6);">Tokyo</h3>
+          </div>
+          <div class="bg-white rounded-xl px-3 py-2 text-right" style="box-shadow:0 2px 8px rgba(0,0,0,.25);">
+            <p class="text-gray-400 text-[10px] font-medium">from</p>
+            <p class="font-bold text-sm" style="color:#1B3461;">$1,599</p>
+          </div>
+        </div>
+      </a>
+
+      <!-- Santorini (spans 2 cols on sm) -->
+      <a href="#contact" class="dest-card rounded-2xl overflow-hidden relative cursor-pointer block sm:col-span-2 lg:col-span-1" style="box-shadow:0 4px 24px rgba(14,155,181,.1), 0 1px 5px rgba(0,0,0,.06);">
+        <div class="relative h-64 overflow-hidden">
+          <img src="https://images.unsplash.com/photo-1570077188670-e3a8d69ac5ff?auto=format&fit=crop&w=800&q=80" alt="Santorini" class="dest-img w-full h-full object-cover">
+          <div class="absolute inset-0" style="background:linear-gradient(to top, rgba(7,16,30,.95) 0%, rgba(7,16,30,.72) 38%, rgba(7,16,30,.25) 65%, transparent 100%);"></div>
+        </div>
+        <div class="absolute top-4 right-4">
+          <span class="badge-gold text-white text-xs font-bold px-3 py-1 rounded-full">Top Pick</span>
+        </div>
+        <div class="absolute bottom-0 inset-x-0 p-5 flex items-end justify-between">
+          <div>
+            <p class="text-white/90 text-xs font-semibold tracking-[.1em] uppercase mb-0.5">Greece</p>
+            <h3 class="font-display text-2xl font-bold text-white" style="text-shadow:0 2px 8px rgba(0,0,0,.9), 0 0 24px rgba(0,0,0,.6);">Santorini</h3>
+          </div>
+          <div class="bg-white rounded-xl px-3 py-2 text-right" style="box-shadow:0 2px 8px rgba(0,0,0,.25);">
+            <p class="text-gray-400 text-[10px] font-medium">from</p>
+            <p class="font-bold text-sm" style="color:#1B3461;">$1,199</p>
+          </div>
+        </div>
+      </a>
+
+      <!-- Maldives -->
+      <a href="#contact" class="dest-card rounded-2xl overflow-hidden relative cursor-pointer block" style="box-shadow:0 4px 24px rgba(14,155,181,.1), 0 1px 5px rgba(0,0,0,.06);">
+        <div class="relative h-64 overflow-hidden">
+          <img src="https://images.unsplash.com/photo-1514282401047-d79a71a590e8?auto=format&fit=crop&w=800&q=80" alt="Maldives" class="dest-img w-full h-full object-cover">
+          <div class="absolute inset-0" style="background:linear-gradient(to top, rgba(7,16,30,.95) 0%, rgba(7,16,30,.72) 38%, rgba(7,16,30,.25) 65%, transparent 100%);"></div>
+        </div>
+        <div class="absolute bottom-0 inset-x-0 p-5 flex items-end justify-between">
+          <div>
+            <p class="text-white/90 text-xs font-semibold tracking-[.1em] uppercase mb-0.5">Maldives</p>
+            <h3 class="font-display text-2xl font-bold text-white" style="text-shadow:0 2px 8px rgba(0,0,0,.9), 0 0 24px rgba(0,0,0,.6);">Paradise Islands</h3>
+          </div>
+          <div class="bg-white rounded-xl px-3 py-2 text-right" style="box-shadow:0 2px 8px rgba(0,0,0,.25);">
+            <p class="text-gray-400 text-[10px] font-medium">from</p>
+            <p class="font-bold text-sm" style="color:#1B3461;">$2,199</p>
+          </div>
+        </div>
+      </a>
+
+      <!-- New York -->
+      <a href="#contact" class="dest-card rounded-2xl overflow-hidden relative cursor-pointer block" style="box-shadow:0 4px 24px rgba(14,155,181,.1), 0 1px 5px rgba(0,0,0,.06);">
+        <div class="relative h-64 overflow-hidden">
+          <img src="https://images.unsplash.com/photo-1496442226666-8d4d0e62e6e9?auto=format&fit=crop&w=800&q=80" alt="New York" class="dest-img w-full h-full object-cover">
+          <div class="absolute inset-0" style="background:linear-gradient(to top, rgba(7,16,30,.95) 0%, rgba(7,16,30,.72) 38%, rgba(7,16,30,.25) 65%, transparent 100%);"></div>
+        </div>
+        <div class="absolute bottom-0 inset-x-0 p-5 flex items-end justify-between">
+          <div>
+            <p class="text-white/90 text-xs font-semibold tracking-[.1em] uppercase mb-0.5">USA</p>
+            <h3 class="font-display text-2xl font-bold text-white" style="text-shadow:0 2px 8px rgba(0,0,0,.9), 0 0 24px rgba(0,0,0,.6);">New York</h3>
+          </div>
+          <div class="bg-white rounded-xl px-3 py-2 text-right" style="box-shadow:0 2px 8px rgba(0,0,0,.25);">
+            <p class="text-gray-400 text-[10px] font-medium">from</p>
+            <p class="font-bold text-sm" style="color:#1B3461;">$799</p>
+          </div>
+        </div>
+      </a>
+
+    </div>
+
+    <div class="text-center mt-10">
+      <a href="#contact" class="btn-outline-navy inline-flex items-center gap-2 px-8 py-3 rounded-full font-semibold text-sm">
+        View All Destinations
+        <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 8l4 4m0 0l-4 4m4-4H3"/></svg>
+      </a>
+    </div>
+
+  </div>
+</section>
+
+
+<!-- ================================================
+     WHY CHOOSE US
+================================================ -->
+<section id="why-us" class="py-24 bg-white">
+  <div class="max-w-7xl mx-auto px-6">
+
+    <div class="text-center mb-14">
+      <span class="text-sm font-semibold tracking-[.12em] uppercase mb-2 block" style="color:#0E9BB5;">Our Promise</span>
+      <h2 class="font-display text-4xl md:text-5xl font-bold mb-4" style="letter-spacing:-0.03em; color:#1B3461;">
+        Why Travel With<br><em>Global Adventures?</em>
+      </h2>
+      <p class="text-gray-500 max-w-xl mx-auto leading-relaxed text-sm">
+        We don't just book trips — we craft transformative experiences that stay with you long after you return home.
+      </p>
+    </div>
+
+    <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+
+      <!-- Safety -->
+      <div class="feat-card rounded-2xl p-7 text-center" style="background:linear-gradient(135deg,#EEF2F8 0%,#E8F7FA 100%); box-shadow:0 2px 14px rgba(27,52,97,.07);">
+        <div class="w-14 h-14 rounded-2xl flex items-center justify-center mx-auto mb-5" style="background:linear-gradient(135deg,#1B3461,#2A4A80);">
+          <svg class="w-7 h-7 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z"/></svg>
+        </div>
+        <h3 class="font-display font-bold text-xl mb-2" style="color:#1B3461;">100% Safe & Secure</h3>
+        <p class="text-gray-500 text-sm leading-relaxed">Fully licensed agency with 24/7 support and travel insurance included in every package.</p>
+      </div>
+
+      <!-- Price -->
+      <div class="feat-card rounded-2xl p-7 text-center" style="background:linear-gradient(135deg,#EEF2F8 0%,#E8F7FA 100%); box-shadow:0 2px 14px rgba(27,52,97,.07);">
+        <div class="w-14 h-14 rounded-2xl flex items-center justify-center mx-auto mb-5" style="background:linear-gradient(135deg,#0E9BB5,#3DBDD4);">
+          <svg class="w-7 h-7 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8c-1.657 0-3 .895-3 2s1.343 2 3 2 3 .895 3 2-1.343 2-3 2m0-8c1.11 0 2.08.402 2.599 1M12 8V7m0 1v8m0 0v1m0-1c-1.11 0-2.08-.402-2.599-1M21 12a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
+        </div>
+        <h3 class="font-display font-bold text-xl mb-2" style="color:#1B3461;">Best Price Guarantee</h3>
+        <p class="text-gray-500 text-sm leading-relaxed">Found it cheaper elsewhere? We'll match the price and give you an extra 10% off.</p>
+      </div>
+
+      <!-- Guides -->
+      <div class="feat-card rounded-2xl p-7 text-center" style="background:linear-gradient(135deg,#EEF2F8 0%,#E8F7FA 100%); box-shadow:0 2px 14px rgba(27,52,97,.07);">
+        <div class="w-14 h-14 rounded-2xl flex items-center justify-center mx-auto mb-5" style="background:linear-gradient(135deg,#F5A623,#D48A0D);">
+          <svg class="w-7 h-7 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 20h5v-2a3 3 0 00-5.356-1.857M17 20H7m10 0v-2c0-.656-.126-1.283-.356-1.857M7 20H2v-2a3 3 0 015.356-1.857M7 20v-2c0-.656.126-1.283.356-1.857m0 0a5.002 5.002 0 019.288 0M15 7a3 3 0 11-6 0 3 3 0 016 0zm6 3a2 2 0 11-4 0 2 2 0 014 0zM7 10a2 2 0 11-4 0 2 2 0 014 0z"/></svg>
+        </div>
+        <h3 class="font-display font-bold text-xl mb-2" style="color:#1B3461;">Expert Local Guides</h3>
+        <p class="text-gray-500 text-sm leading-relaxed">Passionate, certified guides who know every hidden gem and cultural secret of each destination.</p>
+      </div>
+
+      <!-- Tailor-made -->
+      <div class="feat-card rounded-2xl p-7 text-center" style="background:linear-gradient(135deg,#EEF2F8 0%,#E8F7FA 100%); box-shadow:0 2px 14px rgba(27,52,97,.07);">
+        <div class="w-14 h-14 rounded-2xl flex items-center justify-center mx-auto mb-5" style="background:linear-gradient(135deg,#1B3461,#2A4A80);">
+          <svg class="w-7 h-7 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M11.049 2.927c.3-.921 1.603-.921 1.902 0l1.519 4.674a1 1 0 00.95.69h4.915c.969 0 1.371 1.24.588 1.81l-3.976 2.888a1 1 0 00-.363 1.118l1.518 4.674c.3.922-.755 1.688-1.538 1.118l-3.976-2.888a1 1 0 00-1.176 0l-3.976 2.888c-.783.57-1.838-.197-1.538-1.118l1.518-4.674a1 1 0 00-.363-1.118l-3.976-2.888c-.784-.57-.38-1.81.588-1.81h4.914a1 1 0 00.951-.69l1.519-4.674z"/></svg>
+        </div>
+        <h3 class="font-display font-bold text-xl mb-2" style="color:#1B3461;">Tailor-Made Journeys</h3>
+        <p class="text-gray-500 text-sm leading-relaxed">Every trip is uniquely designed around your interests, pace, and budget. No cookie-cutter itineraries.</p>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+
+<!-- ================================================
+     TOURS
+================================================ -->
+<section id="tours" class="py-24 bg-dark-section">
+  <div class="max-w-7xl mx-auto px-6">
+
+    <div class="flex flex-col md:flex-row md:items-end md:justify-between mb-14 gap-6">
+      <div>
+        <span class="text-sm font-semibold tracking-[.12em] uppercase mb-2 block" style="color:#F5A623;">Hand-Picked</span>
+        <h2 class="font-display text-4xl md:text-5xl font-bold text-white leading-tight" style="letter-spacing:-0.03em;">
+          Featured<br><em>Tour Packages</em>
+        </h2>
+      </div>
+      <p class="text-white/45 max-w-xs leading-relaxed text-sm">
+        All-inclusive packages crafted for the modern explorer — every detail handled so you focus on the journey.
+      </p>
+    </div>
+
+    <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+
+      <!-- Tour: European Explorer -->
+      <div class="tour-card rounded-2xl overflow-hidden bg-white" style="box-shadow:0 8px 36px rgba(0,0,0,.3);">
+        <div class="relative h-52 overflow-hidden">
+          <img src="https://images.unsplash.com/photo-1499856871958-5b9627545d1a?auto=format&fit=crop&w=800&q=80" alt="European Explorer" class="w-full h-full object-cover">
+          <div class="absolute inset-0" style="background:linear-gradient(to bottom, transparent 40%, rgba(7,16,30,.55) 100%);"></div>
+          <div class="absolute top-4 left-4">
+            <span class="bg-white/95 text-xs font-bold px-3 py-1.5 rounded-full" style="color:#1B3461;">14 Days</span>
+          </div>
+        </div>
+        <div class="p-6">
+          <div class="flex items-start justify-between mb-2">
+            <div>
+              <p class="text-xs font-semibold tracking-[.1em] uppercase mb-1" style="color:#0E9BB5;">Europe</p>
+              <h3 class="font-display font-bold text-xl" style="color:#1B3461;">European Explorer</h3>
+            </div>
+            <div class="stars">★★★★★</div>
+          </div>
+          <p class="text-gray-500 text-sm leading-relaxed mb-4">Paris → Rome → Barcelona → Amsterdam. Iconic cities, rich culture, unforgettable memories.</p>
+          <div class="flex items-center gap-4 text-xs text-gray-400 mb-5">
+            <span class="flex items-center gap-1"><svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z"/><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 11a3 3 0 11-6 0 3 3 0 016 0z"/></svg>4 Countries</span>
+            <span class="flex items-center gap-1"><svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 12l2-2m0 0l7-7 7 7M5 10v10a1 1 0 001 1h3m10-11l2 2m-2-2v10a1 1 0 01-1 1h-3m-6 0a1 1 0 001-1v-4a1 1 0 011-1h2a1 1 0 011 1v4a1 1 0 001 1m-6 0h6"/></svg>Hotel incl.</span>
+            <span class="flex items-center gap-1"><svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>14 Nights</span>
+          </div>
+          <div class="flex items-center justify-between pt-4 border-t border-gray-100">
+            <div>
+              <p class="text-xs text-gray-400">Starting from</p>
+              <p class="font-display font-bold text-2xl" style="color:#1B3461;">$2,899</p>
+            </div>
+            <a href="#contact" class="btn-gold px-5 py-2.5 rounded-xl text-white font-bold text-sm">Book Now</a>
+          </div>
+        </div>
+      </div>
+
+      <!-- Tour: Asian Paradise (FEATURED) -->
+      <div class="tour-card rounded-2xl overflow-hidden relative" style="background:linear-gradient(145deg,#0A2040,#1B3461); box-shadow:0 12px 48px rgba(14,155,181,.35);">
+        <div class="absolute top-4 right-4 z-20">
+          <span class="badge-gold text-white text-xs font-bold px-3 py-1.5 rounded-full tracking-wide">★ Most Popular</span>
+        </div>
+        <div class="relative h-52 overflow-hidden">
+          <img src="https://images.unsplash.com/photo-1528360983277-13d401cdc186?auto=format&fit=crop&w=800&q=80" alt="Asian Paradise" class="w-full h-full object-cover">
+          <div class="absolute inset-0" style="background:linear-gradient(to bottom, transparent 40%, rgba(10,32,64,.8) 100%);"></div>
+          <div class="absolute top-4 left-4">
+            <span class="text-white text-xs font-bold px-3 py-1.5 rounded-full" style="background:rgba(245,166,35,.9);">10 Days</span>
+          </div>
+        </div>
+        <div class="p-6">
+          <div class="flex items-start justify-between mb-2">
+            <div>
+              <p class="text-xs font-semibold tracking-[.1em] uppercase mb-1" style="color:#F5A623;">Asia</p>
+              <h3 class="font-display font-bold text-xl text-white">Asian Paradise</h3>
+            </div>
+            <div class="stars">★★★★★</div>
+          </div>
+          <p class="text-white/55 text-sm leading-relaxed mb-4">Tokyo → Kyoto → Bangkok → Bali. Ancient temples, neon cities, lush rice paddies and tropical shores.</p>
+          <div class="flex items-center gap-4 text-xs text-white/40 mb-5">
+            <span class="flex items-center gap-1"><svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z"/><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 11a3 3 0 11-6 0 3 3 0 016 0z"/></svg>4 Countries</span>
+            <span class="flex items-center gap-1"><svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 12l2-2m0 0l7-7 7 7M5 10v10a1 1 0 001 1h3m10-11l2 2m-2-2v10a1 1 0 01-1 1h-3m-6 0a1 1 0 001-1v-4a1 1 0 011-1h2a1 1 0 011 1v4a1 1 0 001 1m-6 0h6"/></svg>Resort incl.</span>
+            <span class="flex items-center gap-1"><svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>10 Nights</span>
+          </div>
+          <div class="flex items-center justify-between pt-4 border-t border-white/10">
+            <div>
+              <p class="text-xs text-white/35">Starting from</p>
+              <p class="font-display font-bold text-2xl text-white">$3,299</p>
+            </div>
+            <a href="#contact" class="btn-gold px-5 py-2.5 rounded-xl text-white font-bold text-sm">Book Now</a>
+          </div>
+        </div>
+      </div>
+
+      <!-- Tour: Mediterranean -->
+      <div class="tour-card rounded-2xl overflow-hidden bg-white" style="box-shadow:0 8px 36px rgba(0,0,0,.3);">
+        <div class="relative h-52 overflow-hidden">
+          <img src="https://images.unsplash.com/photo-1533104816931-20fa691ff6ca?auto=format&fit=crop&w=800&q=80" alt="Mediterranean Bliss" class="w-full h-full object-cover">
+          <div class="absolute inset-0" style="background:linear-gradient(to bottom, transparent 40%, rgba(7,16,30,.55) 100%);"></div>
+          <div class="absolute top-4 left-4">
+            <span class="bg-white/95 text-xs font-bold px-3 py-1.5 rounded-full" style="color:#1B3461;">7 Days</span>
+          </div>
+        </div>
+        <div class="p-6">
+          <div class="flex items-start justify-between mb-2">
+            <div>
+              <p class="text-xs font-semibold tracking-[.1em] uppercase mb-1" style="color:#0E9BB5;">Mediterranean</p>
+              <h3 class="font-display font-bold text-xl" style="color:#1B3461;">Mediterranean Bliss</h3>
+            </div>
+            <div class="stars">★★★★<span class="text-gray-300">★</span></div>
+          </div>
+          <p class="text-gray-500 text-sm leading-relaxed mb-4">Santorini → Mykonos → Athens → Dubrovnik. Azure waters, ancient history, world-class cuisine.</p>
+          <div class="flex items-center gap-4 text-xs text-gray-400 mb-5">
+            <span class="flex items-center gap-1"><svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z"/><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 11a3 3 0 11-6 0 3 3 0 016 0z"/></svg>3 Countries</span>
+            <span class="flex items-center gap-1"><svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 12l2-2m0 0l7-7 7 7M5 10v10a1 1 0 001 1h3m10-11l2 2m-2-2v10a1 1 0 01-1 1h-3m-6 0a1 1 0 001-1v-4a1 1 0 011-1h2a1 1 0 011 1v4a1 1 0 001 1m-6 0h6"/></svg>Boutique hotel</span>
+            <span class="flex items-center gap-1"><svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>7 Nights</span>
+          </div>
+          <div class="flex items-center justify-between pt-4 border-t border-gray-100">
+            <div>
+              <p class="text-xs text-gray-400">Starting from</p>
+              <p class="font-display font-bold text-2xl" style="color:#1B3461;">$1,999</p>
+            </div>
+            <a href="#contact" class="btn-gold px-5 py-2.5 rounded-xl text-white font-bold text-sm">Book Now</a>
+          </div>
+        </div>
+      </div>
+
+    </div>
+
+    <div class="text-center mt-10">
+      <a href="#contact" class="inline-flex items-center gap-2 font-semibold text-sm border-2 border-white/25 text-white/80 rounded-full px-8 py-3 transition-colors duration-200 hover:border-white/70 hover:text-white focus-visible:outline-2 focus-visible:outline-white focus-visible:outline-offset-3">
+        View All Tour Packages
+        <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 8l4 4m0 0l-4 4m4-4H3"/></svg>
+      </a>
+    </div>
+
+  </div>
+</section>
+
+
+<!-- ================================================
+     TESTIMONIALS
+================================================ -->
+<section id="testimonials" class="py-24 bg-light-gradient">
+  <div class="max-w-7xl mx-auto px-6">
+
+    <div class="text-center mb-14">
+      <span class="text-sm font-semibold tracking-[.12em] uppercase mb-2 block" style="color:#0E9BB5;">Real Stories</span>
+      <h2 class="font-display text-4xl md:text-5xl font-bold" style="letter-spacing:-0.03em; color:#1B3461;">
+        What Our Travelers <em>Say</em>
+      </h2>
+    </div>
+
+    <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+
+      <div class="testi-card bg-white rounded-2xl p-7" style="box-shadow:0 4px 22px rgba(27,52,97,.08);">
+        <div class="stars text-xl mb-4">★★★★★</div>
+        <p class="text-gray-600 text-sm leading-relaxed mb-6 italic">"Global Adventures turned our honeymoon into something beyond imagination. Every detail was flawlessly arranged — from the private villa in Bali to the sunset dinner in Santorini. Absolutely magical!"</p>
+        <div class="flex items-center gap-3">
+          <img src="https://placehold.co/48x48/F5A623/FFFFFF?text=SJ" alt="Sarah & James" class="w-12 h-12 rounded-full object-cover flex-shrink-0">
+          <div>
+            <p class="font-semibold text-sm" style="color:#1B3461;">Sarah & James Johnson</p>
+            <p class="text-gray-400 text-xs">Bali & Santorini Tour</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="testi-card bg-white rounded-2xl p-7" style="box-shadow:0 4px 22px rgba(27,52,97,.08);">
+        <div class="stars text-xl mb-4">★★★★★</div>
+        <p class="text-gray-600 text-sm leading-relaxed mb-6 italic">"The Asian Paradise package exceeded every expectation. Our guide's passion and knowledge was unmatched. The local experiences they arranged are simply not something you'd ever find on your own."</p>
+        <div class="flex items-center gap-3">
+          <img src="https://placehold.co/48x48/0E9BB5/FFFFFF?text=MC" alt="Michael Chen" class="w-12 h-12 rounded-full object-cover flex-shrink-0">
+          <div>
+            <p class="font-semibold text-sm" style="color:#1B3461;">Michael Chen</p>
+            <p class="text-gray-400 text-xs">Asian Paradise Tour</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="testi-card bg-white rounded-2xl p-7" style="box-shadow:0 4px 22px rgba(27,52,97,.08);">
+        <div class="stars text-xl mb-4">★★★★★</div>
+        <p class="text-gray-600 text-sm leading-relaxed mb-6 italic">"We've now booked three tours with Global Adventures and each one has been better than the last. Their genuine care for their clients is unmatched anywhere in the travel industry."</p>
+        <div class="flex items-center gap-3">
+          <img src="https://placehold.co/48x48/1B3461/FFFFFF?text=ER" alt="Emma Rodriguez" class="w-12 h-12 rounded-full object-cover flex-shrink-0">
+          <div>
+            <p class="font-semibold text-sm" style="color:#1B3461;">Emma Rodriguez</p>
+            <p class="text-gray-400 text-xs">European Explorer Tour</p>
+          </div>
+        </div>
+      </div>
+
+    </div>
+
+    <!-- Trust strip -->
+    <div class="flex flex-wrap justify-center items-center gap-8 mt-14 pt-10 border-t border-navy-DEFAULT/10">
+      <div class="flex flex-col items-center">
+        <div class="stars text-xl mb-1">★★★★★</div>
+        <p class="text-[11px] text-gray-400 font-medium">TripAdvisor</p>
+        <p class="text-xs font-bold" style="color:#1B3461;">4.9 / 5.0</p>
+      </div>
+      <div class="w-px h-10 bg-gray-200 hidden sm:block"></div>
+      <div class="flex flex-col items-center">
+        <div class="stars text-xl mb-1">★★★★★</div>
+        <p class="text-[11px] text-gray-400 font-medium">Google Reviews</p>
+        <p class="text-xs font-bold" style="color:#1B3461;">4.8 / 5.0</p>
+      </div>
+      <div class="w-px h-10 bg-gray-200 hidden sm:block"></div>
+      <div class="flex flex-col items-center">
+        <p class="font-display font-bold text-2xl mb-1" style="color:#F5A623;">15K+</p>
+        <p class="text-[11px] text-gray-400 font-medium">Happy Travelers</p>
+        <p class="text-xs font-bold" style="color:#1B3461;">Worldwide</p>
+      </div>
+      <div class="w-px h-10 bg-gray-200 hidden sm:block"></div>
+      <div class="flex flex-col items-center">
+        <p class="font-display font-bold text-2xl mb-1" style="color:#F5A623;">12</p>
+        <p class="text-[11px] text-gray-400 font-medium">Years in Business</p>
+        <p class="text-xs font-bold" style="color:#1B3461;">Est. 2014</p>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+
+<!-- ================================================
+     CTA BANNER
+================================================ -->
+<section class="relative py-24 overflow-hidden" style="background:linear-gradient(135deg,#07101E 0%,#0E9BB5 55%,#1B3461 100%);">
+  <div class="absolute inset-0 pointer-events-none overflow-hidden">
+    <div class="absolute -top-32 -right-32 w-96 h-96 rounded-full opacity-15" style="background:radial-gradient(circle,#F5A623,transparent 70%);"></div>
+    <div class="absolute -bottom-32 -left-32 w-96 h-96 rounded-full opacity-10" style="background:radial-gradient(circle,#3DBDD4,transparent 70%);"></div>
+  </div>
+  <div class="relative z-10 max-w-4xl mx-auto px-6 text-center">
+    <span class="text-sm font-semibold tracking-[.12em] uppercase mb-4 block" style="color:#F5A623;">Limited Time Offer</span>
+    <h2 class="font-display text-4xl md:text-6xl font-bold text-white mb-6" style="letter-spacing:-0.03em;">
+      Ready to Start<br>Your <em>Adventure?</em>
+    </h2>
+    <p class="text-white/60 text-lg mb-10 max-w-xl mx-auto leading-relaxed">
+      Book any tour before June 30th and receive a complimentary airport transfer and travel insurance upgrade — a <strong class="text-white">$350 value</strong>.
+    </p>
+    <div class="flex flex-col sm:flex-row gap-4 justify-center">
+      <a href="#tours"   class="btn-colorful px-10 py-4 rounded-full text-white font-bold text-base tracking-wide">Browse All Tours</a>
+      <a href="#contact" class="btn-outline-white px-10 py-4 rounded-full text-white font-bold text-base tracking-wide">Talk to an Expert</a>
+    </div>
+  </div>
+</section>
+
+
+<!-- ================================================
+     CONTACT
+================================================ -->
+<section id="contact" class="py-24 bg-white">
+  <div class="max-w-7xl mx-auto px-6">
+    <div class="grid grid-cols-1 lg:grid-cols-2 gap-16 items-center">
+
+      <!-- Left -->
+      <div>
+        <span class="text-sm font-semibold tracking-[.12em] uppercase mb-2 block" style="color:#0E9BB5;">Get in Touch</span>
+        <h2 class="font-display text-4xl md:text-5xl font-bold mb-5" style="letter-spacing:-0.03em; color:#1B3461;">
+          Let's Plan Your<br><em>Dream Trip</em>
+        </h2>
+        <p class="text-gray-500 leading-relaxed mb-8 text-sm">
+          Our travel experts are ready to craft your perfect journey. Tell us your dream destination and we'll handle every detail from flights to experiences.
+        </p>
+
+        <div class="space-y-5">
+          <div class="flex items-center gap-4">
+            <div class="w-11 h-11 rounded-xl flex items-center justify-center flex-shrink-0" style="background:linear-gradient(135deg,#E8F7FA,#C5EBF4);">
+              <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24" style="color:#0E9BB5;"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 5a2 2 0 012-2h3.28a1 1 0 01.948.684l1.498 4.493a1 1 0 01-.502 1.21l-2.257 1.13a11.042 11.042 0 005.516 5.516l1.13-2.257a1 1 0 011.21-.502l4.493 1.498a1 1 0 01.684.949V19a2 2 0 01-2 2h-1C9.716 21 3 14.284 3 6V5z"/></svg>
+            </div>
+            <div>
+              <p class="text-xs font-medium text-gray-400 mb-0.5">Phone</p>
+              <p class="font-semibold text-sm" style="color:#1B3461;">+1 (234) 567-8900</p>
+            </div>
+          </div>
+          <div class="flex items-center gap-4">
+            <div class="w-11 h-11 rounded-xl flex items-center justify-center flex-shrink-0" style="background:linear-gradient(135deg,#E8F7FA,#C5EBF4);">
+              <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24" style="color:#0E9BB5;"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"/></svg>
+            </div>
+            <div>
+              <p class="text-xs font-medium text-gray-400 mb-0.5">Email</p>
+              <p class="font-semibold text-sm" style="color:#1B3461;">hello@globaladventures.com</p>
+            </div>
+          </div>
+          <div class="flex items-center gap-4">
+            <div class="w-11 h-11 rounded-xl flex items-center justify-center flex-shrink-0" style="background:linear-gradient(135deg,#E8F7FA,#C5EBF4);">
+              <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24" style="color:#0E9BB5;"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z"/><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 11a3 3 0 11-6 0 3 3 0 016 0z"/></svg>
+            </div>
+            <div>
+              <p class="text-xs font-medium text-gray-400 mb-0.5">Office</p>
+              <p class="font-semibold text-sm" style="color:#1B3461;">123 Travel Square, New York, NY 10001</p>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Right: Form -->
+      <div class="rounded-2xl p-8" style="background:linear-gradient(135deg,#EEF2F8 0%,#E8F7FA 100%); box-shadow:0 4px 28px rgba(14,155,181,.12);">
+        <h3 class="font-display font-bold text-2xl mb-6" style="color:#1B3461;">Send Us a Message</h3>
+        <form class="space-y-4" onsubmit="return false;">
+          <div class="grid grid-cols-2 gap-4">
+            <div>
+              <label class="block text-xs font-semibold mb-1.5" style="color:#1B3461;">First Name</label>
+              <input type="text" placeholder="John" class="field w-full px-4 py-2.5 bg-white rounded-xl border border-gray-200 text-sm text-gray-700 placeholder-gray-400">
+            </div>
+            <div>
+              <label class="block text-xs font-semibold mb-1.5" style="color:#1B3461;">Last Name</label>
+              <input type="text" placeholder="Doe" class="field w-full px-4 py-2.5 bg-white rounded-xl border border-gray-200 text-sm text-gray-700 placeholder-gray-400">
+            </div>
+          </div>
+          <div>
+            <label class="block text-xs font-semibold mb-1.5" style="color:#1B3461;">Email Address</label>
+            <input type="email" placeholder="john@example.com" class="field w-full px-4 py-2.5 bg-white rounded-xl border border-gray-200 text-sm text-gray-700 placeholder-gray-400">
+          </div>
+          <div>
+            <label class="block text-xs font-semibold mb-1.5" style="color:#1B3461;">Dream Destination</label>
+            <input type="text" placeholder="e.g., Bali, Santorini, Tokyo…" class="field w-full px-4 py-2.5 bg-white rounded-xl border border-gray-200 text-sm text-gray-700 placeholder-gray-400">
+          </div>
+          <div>
+            <label class="block text-xs font-semibold mb-1.5" style="color:#1B3461;">Message</label>
+            <textarea rows="3" placeholder="Tell us about your ideal trip…" class="field w-full px-4 py-2.5 bg-white rounded-xl border border-gray-200 text-sm text-gray-700 placeholder-gray-400 resize-none"></textarea>
+          </div>
+          <button type="submit" class="btn-colorful w-full py-3 rounded-xl text-white font-bold text-sm tracking-wide">
+            Send Message
+          </button>
+        </form>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+
+<!-- ================================================
+     FOOTER
+================================================ -->
+<footer style="background:#07101E;">
+  <div class="max-w-7xl mx-auto px-6 py-16">
+    <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-10 mb-12">
+
+      <!-- Brand -->
+      <div>
+        <img src="GlobalAdventuresLogo.png" alt="Global Adventures" class="logo-glow h-20 w-auto mb-4">
+        <p class="text-white/45 text-sm leading-relaxed mb-5">Crafting extraordinary journeys across all seven continents since 2014. Your adventure begins here.</p>
+        <div class="flex gap-3">
+          <a href="#" class="w-9 h-9 rounded-xl flex items-center justify-center text-white/60 transition-colors duration-200 hover:text-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-gold-DEFAULT" style="background:rgba(255,255,255,.07);" onmouseover="this.style.background='rgba(14,155,181,.3)'" onmouseout="this.style.background='rgba(255,255,255,.07)'" aria-label="Facebook">
+            <svg class="w-4 h-4" fill="currentColor" viewBox="0 0 24 24"><path d="M24 12.073c0-6.627-5.373-12-12-12s-12 5.373-12 12c0 5.99 4.388 10.954 10.125 11.854v-8.385H7.078v-3.47h3.047V9.43c0-3.007 1.792-4.669 4.533-4.669 1.312 0 2.686.235 2.686.235v2.953H15.83c-1.491 0-1.956.925-1.956 1.874v2.25h3.328l-.532 3.47h-2.796v8.385C19.612 23.027 24 18.062 24 12.073z"/></svg>
+          </a>
+          <a href="#" class="w-9 h-9 rounded-xl flex items-center justify-center text-white/60 transition-colors duration-200 hover:text-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-gold-DEFAULT" style="background:rgba(255,255,255,.07);" onmouseover="this.style.background='rgba(14,155,181,.3)'" onmouseout="this.style.background='rgba(255,255,255,.07)'" aria-label="Instagram">
+            <svg class="w-4 h-4" fill="currentColor" viewBox="0 0 24 24"><path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zM12 0C8.741 0 8.333.014 7.053.072 2.695.272.273 2.69.073 7.052.014 8.333 0 8.741 0 12c0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98C8.333 23.986 8.741 24 12 24c3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98C15.668.014 15.259 0 12 0zm0 5.838a6.162 6.162 0 100 12.324 6.162 6.162 0 000-12.324zM12 16a4 4 0 110-8 4 4 0 010 8zm6.406-11.845a1.44 1.44 0 100 2.881 1.44 1.44 0 000-2.881z"/></svg>
+          </a>
+          <a href="#" class="w-9 h-9 rounded-xl flex items-center justify-center text-white/60 transition-colors duration-200 hover:text-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-gold-DEFAULT" style="background:rgba(255,255,255,.07);" onmouseover="this.style.background='rgba(14,155,181,.3)'" onmouseout="this.style.background='rgba(255,255,255,.07)'" aria-label="Twitter / X">
+            <svg class="w-4 h-4" fill="currentColor" viewBox="0 0 24 24"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></svg>
+          </a>
+        </div>
+      </div>
+
+      <!-- Quick links -->
+      <div>
+        <h4 class="text-white text-sm font-semibold mb-5 tracking-wide">Quick Links</h4>
+        <ul class="space-y-2.5">
+          <li><a href="#home"         class="text-white/45 text-sm hover:text-white transition-colors duration-200">Home</a></li>
+          <li><a href="#destinations" class="text-white/45 text-sm hover:text-white transition-colors duration-200">Destinations</a></li>
+          <li><a href="#tours"        class="text-white/45 text-sm hover:text-white transition-colors duration-200">Tour Packages</a></li>
+          <li><a href="#why-us"       class="text-white/45 text-sm hover:text-white transition-colors duration-200">About Us</a></li>
+          <li><a href="#testimonials" class="text-white/45 text-sm hover:text-white transition-colors duration-200">Reviews</a></li>
+        </ul>
+      </div>
+
+      <!-- Popular tours -->
+      <div>
+        <h4 class="text-white text-sm font-semibold mb-5 tracking-wide">Popular Tours</h4>
+        <ul class="space-y-2.5">
+          <li><a href="#tours" class="text-white/45 text-sm hover:text-white transition-colors duration-200">European Explorer</a></li>
+          <li><a href="#tours" class="text-white/45 text-sm hover:text-white transition-colors duration-200">Asian Paradise</a></li>
+          <li><a href="#tours" class="text-white/45 text-sm hover:text-white transition-colors duration-200">Mediterranean Bliss</a></li>
+          <li><a href="#tours" class="text-white/45 text-sm hover:text-white transition-colors duration-200">Maldives Escape</a></li>
+          <li><a href="#tours" class="text-white/45 text-sm hover:text-white transition-colors duration-200">Cultural Japan</a></li>
+        </ul>
+      </div>
+
+      <!-- Newsletter -->
+      <div>
+        <h4 class="text-white text-sm font-semibold mb-5 tracking-wide">Travel Newsletter</h4>
+        <p class="text-white/45 text-sm leading-relaxed mb-4">Get exclusive deals and destination inspiration delivered to your inbox.</p>
+        <form class="flex flex-col gap-2.5" onsubmit="return false;">
+          <input type="email" placeholder="Your email address" class="field px-4 py-2.5 rounded-xl border text-sm text-gray-700 placeholder-gray-400 bg-white" style="border-color:rgba(255,255,255,.1);">
+          <button class="btn-colorful py-2.5 rounded-xl text-white font-semibold text-sm tracking-wide">Subscribe</button>
+        </form>
+      </div>
+
+    </div>
+
+    <div class="pt-8 border-t flex flex-col sm:flex-row justify-between items-center gap-4" style="border-color:rgba(255,255,255,.07);">
+      <p class="text-white/25 text-xs">© 2026 Global Adventures Tourist Agency. All rights reserved.</p>
+      <div class="flex gap-6">
+        <a href="#" class="text-white/25 text-xs hover:text-white/55 transition-colors duration-200">Privacy Policy</a>
+        <a href="#" class="text-white/25 text-xs hover:text-white/55 transition-colors duration-200">Terms of Service</a>
+        <a href="#" class="text-white/25 text-xs hover:text-white/55 transition-colors duration-200">Cookie Policy</a>
+      </div>
+    </div>
+  </div>
+</footer>
+
+
+<button id="back-to-top" class="btn-colorful" aria-label="Back to top">
+  <svg class="w-5 h-5 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M5 15l7-7 7 7"/></svg>
+</button>
+
+<script>
+  // Nav — becomes opaque on scroll
+  const nav = document.getElementById('main-nav');
+  window.addEventListener('scroll', () => {
+    nav.classList.toggle('scrolled', window.scrollY > 60);
+  }, { passive: true });
+
+  // Mobile menu toggle
+  const menuToggle = document.getElementById('menu-toggle');
+  const mobileMenu = document.getElementById('mobile-menu');
+  const iconOpen   = document.getElementById('menu-icon-open');
+  const iconClose  = document.getElementById('menu-icon-close');
+
+  menuToggle.addEventListener('click', () => {
+    const isOpen = !mobileMenu.classList.contains('hidden');
+    mobileMenu.classList.toggle('hidden', isOpen);
+    iconOpen.classList.toggle('hidden', !isOpen);
+    iconClose.classList.toggle('hidden', isOpen);
+  });
+
+  mobileMenu.querySelectorAll('a').forEach(a =>
+    a.addEventListener('click', () => {
+      mobileMenu.classList.add('hidden');
+      iconOpen.classList.remove('hidden');
+      iconClose.classList.add('hidden');
+    })
+  );
+
+  // ---- Scroll progress bar ----
+  const progressBar = document.getElementById('scroll-progress');
+  function updateProgress() {
+    const scrolled = window.scrollY;
+    const total = document.documentElement.scrollHeight - window.innerHeight;
+    progressBar.style.width = (total > 0 ? (scrolled / total) * 100 : 0) + '%';
+  }
+  window.addEventListener('scroll', updateProgress, { passive: true });
+
+  // ---- Back-to-top button ----
+  const backToTop = document.getElementById('back-to-top');
+  window.addEventListener('scroll', () => {
+    backToTop.classList.toggle('visible', window.scrollY > window.innerHeight * 0.75);
+  }, { passive: true });
+  backToTop.addEventListener('click', () => window.scrollTo({ top: 0, behavior: 'smooth' }));
+
+  // ---- Hero word rotation ----
+  const heroWord = document.getElementById('hero-word');
+  const rotatingWords = ['Adventure', 'Journey', 'Experience', 'Escape'];
+  let wordIdx = 0;
+  setInterval(() => {
+    heroWord.classList.add('swap');
+    setTimeout(() => {
+      wordIdx = (wordIdx + 1) % rotatingWords.length;
+      heroWord.textContent = rotatingWords[wordIdx];
+      heroWord.classList.remove('swap');
+    }, 340);
+  }, 2800);
+
+  // ---- Animated stat counters ----
+  const statEls = document.querySelectorAll('[data-count]');
+  let statsStarted = false;
+  const statsObserver = new IntersectionObserver((entries) => {
+    if (entries[0].isIntersecting && !statsStarted) {
+      statsStarted = true;
+      statEls.forEach(el => {
+        const target = parseInt(el.dataset.count, 10);
+        const suffix = el.dataset.suffix || '';
+        const duration = 1800;
+        const startTime = performance.now();
+        function tick(now) {
+          const progress = Math.min((now - startTime) / duration, 1);
+          const eased = 1 - Math.pow(1 - progress, 3);
+          el.textContent = Math.round(eased * target) + suffix;
+          if (progress < 1) requestAnimationFrame(tick);
+        }
+        requestAnimationFrame(tick);
+      });
+    }
+  }, { threshold: 0.6 });
+  const statsBar = document.getElementById('stats-bar');
+  if (statsBar) statsObserver.observe(statsBar);
+
+  // ---- World map route animation ----
+  (function () {
+    const NUM    = 4;
+    const routes = Array.from({ length: NUM }, (_, i) => document.getElementById('map-route-' + i));
+    const dots   = Array.from({ length: NUM }, (_, i) => document.getElementById('map-dot-'   + i));
+
+    routes.forEach(r => {
+      if (!r) return;
+      const len = r.getTotalLength();
+      r.style.strokeDasharray  = len;
+      r.style.strokeDashoffset = len;
+      r.style.opacity = '0';
+    });
+
+    function eio(t) { return t < .5 ? 2*t*t : -1 + (4 - 2*t) * t; }
+
+    function animateRoute(idx, done) {
+      const route = routes[idx], dot = dots[idx];
+      if (!route || !dot) { done && done(); return; }
+      const len  = route.getTotalLength();
+      const DRAW = 2500, HOLD = 800, FADE = 600;
+      let t0 = null;
+
+      route.style.opacity = '0.82';
+      dot.style.opacity   = '1';
+
+      function draw(ts) {
+        if (!t0) t0 = ts;
+        const p = Math.min((ts - t0) / DRAW, 1), e = eio(p);
+        route.style.strokeDashoffset = len * (1 - e);
+        const pt = route.getPointAtLength(len * e);
+        dot.setAttribute('cx', pt.x);
+        dot.setAttribute('cy', pt.y);
+        if (p < 1) { requestAnimationFrame(draw); return; }
+
+        setTimeout(() => {
+          let f0 = null;
+          function fade(ts) {
+            if (!f0) f0 = ts;
+            const fp = Math.min((ts - f0) / FADE, 1);
+            route.style.opacity = String(0.82 * (1 - fp));
+            dot.style.opacity   = String(1 - fp);
+            if (fp < 1) { requestAnimationFrame(fade); return; }
+            route.style.strokeDashoffset = len;
+            route.style.opacity = '0';
+            dot.style.opacity   = '0';
+            done && done();
+          }
+          requestAnimationFrame(fade);
+        }, HOLD);
+      }
+      requestAnimationFrame(draw);
+    }
+
+    function loop() {
+      let i = 0;
+      function next() {
+        animateRoute(i, () => { i = (i + 1) % NUM; setTimeout(next, 200); });
+      }
+      next();
+    }
+
+    if (document.readyState === 'complete') loop();
+    else window.addEventListener('load', loop);
+  })();
+</script>
+
+</body>
+</html>
